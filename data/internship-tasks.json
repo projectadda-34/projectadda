@@ -1,0 +1,17 @@
+{
+  "Full-Stack Web Development Intern": [
+    "Week 1: Project Setup, Next.js / React UI Wireframe & Routing",
+    "Week 2: REST API, Authentication & Supabase Database Integration",
+    "Week 3: Testing, Deployment on Vercel & Documentation"
+  ],
+  "AI / ML & Data Science Intern": [
+    "Week 1: Dataset Collection, Cleaning & Exploratory Data Analysis",
+    "Week 2: Model Training, Evaluation & Hyperparameter Tuning",
+    "Week 3: FastAPI / Streamlit UI Integration & Final Report"
+  ],
+  "Android App Development Intern": [
+    "Week 1: App Architecture, Kotlin/Flutter UI Screens & Navigation",
+    "Week 2: Firebase / REST API Integration & Local Storage",
+    "Week 3: APK Build, Testing & Play Store Readiness"
+  ]
+}

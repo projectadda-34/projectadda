@@ -1,0 +1,129 @@
+{
+  "categories": [
+    {
+      "id": "web-development",
+      "name": "Web Development",
+      "count": "1,420+ Projects",
+      "description": "Full-stack MERN, Next.js, Django, and Spring Boot web applications with dashboards.",
+      "icon": "Globe",
+      "popular": "Next.js, React, Node.js"
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI / ML",
+      "count": "980+ Projects",
+      "description": "Deep learning, NLP, computer vision, and predictive analytics IEEE-standard projects.",
+      "icon": "Brain",
+      "popular": "Python, PyTorch, OpenCV"
+    },
+    {
+      "id": "mini-projects",
+      "name": "Mini Projects",
+      "count": "1,150+ Projects",
+      "description": "Quick 2nd & 3rd year semester submissions with easy setup and viva Q&A included.",
+      "icon": "Layers",
+      "popular": "Java, C++, PHP, HTML/CSS"
+    }
+  ],
+  "trendingProjects": [
+    {
+      "id": "proj-1",
+      "title": "AI Medical Diagnosis & Prescription Assistant",
+      "category": "AI / ML",
+      "rating": 4.9,
+      "reviews": 142,
+      "downloads": "920+ Students",
+      "price": 1499,
+      "originalPrice": 2999,
+      "discount": "50% OFF",
+      "badge": "IEEE 2024",
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80",
+      "techStack": ["Python", "TensorFlow", "FastAPI", "React"],
+      "includes": ["Source Code", "85-Page Report", "PPT & Synposis", "Viva Q&A Audio"],
+      "description": "CNN-based chest X-ray & retinopathy detector with doctor recommendation dashboard and auto-generated medical reports."
+    },
+    {
+      "id": "proj-2",
+      "title": "Smart Campus Placement Portal with ATS Scoring",
+      "category": "Web Development",
+      "rating": 4.8,
+      "reviews": 98,
+      "downloads": "740+ Students",
+      "price": 1299,
+      "originalPrice": 2499,
+      "discount": "48% OFF",
+      "badge": "Best Seller",
+      "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80",
+      "techStack": ["Next.js 14", "Tailwind", "Node.js", "MongoDB"],
+      "includes": ["Full Stack Code", "ER Diagrams", "SRS Document", "Live Demo Link"],
+      "description": "Enterprise-style TPO management system with automated resume parser, drive scheduling, and student performance metrics."
+    },
+    {
+      "id": "proj-3",
+      "title": "IoT Home Security with ESP32 & Mobile Cloud Alert",
+      "category": "IoT",
+      "rating": 4.9,
+      "reviews": 83,
+      "downloads": "560+ Students",
+      "price": 1199,
+      "originalPrice": 2199,
+      "discount": "45% OFF",
+      "badge": "Hardware Ready",
+      "image": "https://images.unsplash.com/photo-1558002038-1055907df827?w=800&auto=format&fit=crop&q=80",
+      "techStack": ["ESP32-CAM", "Arduino", "MQTT", "Flutter"],
+      "includes": ["Circuit Schematics", "Firmware Code", "Flutter App", "Component BOM"],
+      "description": "Smart edge surveillance system with face detection, telegram alert notifications, and real-time video streaming app."
+    }
+  ],
+  "howItWorks": [
+    {
+      "step": "01",
+      "title": "Browse & Select Project",
+      "description": "Explore thousands of verified projects filterable by domain, programming language, college year, and budget."
+    },
+    {
+      "step": "02",
+      "title": "Instant Code & Document Access",
+      "description": "Download clean, commented source code, complete IEEE synopsis, 70+ page report (Word/PDF), and defense PPT slides immediately."
+    },
+    {
+      "step": "03",
+      "title": "Setup Video & Viva Guide",
+      "description": "Follow our step-by-step 15-minute video installation guide plus 50+ anticipated examiner viva questions with model answers."
+    },
+    {
+      "step": "04",
+      "title": "Submit & Score Top Grades",
+      "description": "Present with complete confidence. 24/7 dedicated WhatsApp technical support to ensure your project runs flawlessly on your laptop."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Rohan Sharma",
+      "college": "DTU Delhi (CSE, 8th Sem)",
+      "rating": 5,
+      "comment": "Saved my final semester! The IEEE ML project documentation had zero plagiarism and the viva question bank helped me answer all external examiner queries effortlessly.",
+      "project": "AI Medical Diagnosis"
+    },
+    {
+      "name": "Ananya Nair",
+      "college": "PES University Bangalore",
+      "rating": 5,
+      "comment": "Next.js placement portal code is so clean and structured. The setup video was super easy to follow. Submitted my project without any errors!",
+      "project": "Smart Campus Portal"
+    },
+    {
+      "name": "Karthik Verma",
+      "college": "VIT Vellore (ECE)",
+      "rating": 5,
+      "comment": "The IoT project had exact circuit schematics and hardware component list. Got my ESP32-CAM working within 20 minutes.",
+      "project": "IoT Home Security"
+    }
+  ],
+  "stats": [
+    { "value": "5,000+", "label": "Verified Projects" },
+    { "value": "28,000+", "label": "Students Passed" },
+    { "value": "4.9/5", "label": "Student Satisfaction" },
+    { "value": "100%", "label": "Viva Ready Guarantee" }
+  ]
+}

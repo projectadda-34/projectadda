@@ -1,0 +1,67 @@
+import { Star, Quote, CheckCircle2 } from "lucide-react";
+import data from "@/data/projects.json";
+
+export default function ReviewsSection() {
+  const { reviews } = data;
+
+  return (
+    <section id="reviews" className="py-20 border-t border-slate-200/50 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <span className="text-xs font-bold text-[#FF5A1F] uppercase tracking-wider">
+            Student Testimonials
+          </span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#0B1D3A] tracking-tight">
+            Trusted by 28,000+ Engineering Students
+          </h2>
+          <p className="text-slate-500 text-sm sm:text-base">
+            See how students from top colleges scored A+ grades with ProjectAdda verified projects and viva preparation kits.
+          </p>
+        </div>
+
+        {/* Reviews Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {reviews.map((rev, index) => (
+            <div
+              key={index}
+              className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between hover:border-[#FF5A1F]/40 transition-all duration-300 relative group"
+            >
+              <Quote className="w-8 h-8 text-[#FF5A1F]/20 absolute top-5 right-5" />
+
+              <div className="space-y-4">
+                {/* Stars */}
+                <div className="flex text-amber-400">
+                  {[...Array(rev.rating)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed italic">
+                  &ldquo;{rev.comment}&rdquo;
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between">
+                <div>
+                  <h4 className="font-heading font-bold text-sm text-[#0B1D3A] flex items-center gap-1.5">
+                    {rev.name}
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 inline" />
+                  </h4>
+                  <p className="text-[11px] text-slate-500">
+                    {rev.college}
+                  </p>
+                </div>
+                <span className="text-[10px] font-semibold px-2 py-1 rounded bg-slate-100 text-[#FF5A1F] border border-slate-200">
+                  {rev.project}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
