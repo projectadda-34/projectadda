@@ -36,8 +36,24 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
   useEffect(() => {
     if (!user?.email) return;
     const isBought = localStorage.getItem(`projectadda_purchased_${user.email}_${project.slug}`);
-    if (isBought === "true") setPurchased(true);
-  }, [user?.email, project.slug]);
+    if (isBought === "true") {
+      setPurchased(true);
+      return;
+    }
+    // Check Supabase orders for lifetime access across devices
+    fetch(`/api/orders?email=${encodeURIComponent(user.email)}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data.orders)) {
+          const found = data.orders.some(
+            (o: { project_id?: string; status?: string }) =>
+              o.project_id === project.id && o.status === "paid"
+          );
+          if (found) setPurchased(true);
+        }
+      })
+      .catch(() => {});
+  }, [user?.email, project.slug, project.id]);
 
   const basePrice = project.discount_price ?? project.price;
   const pointsDiscount = applyPoints ? Math.min(Math.floor(gamePoints / 2), 300, basePrice - 99) : 0;
@@ -194,7 +210,7 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
                 href={project.ppt_url || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 rounded-lg bg-[#0B1D3A] hover:bg-[#132c54] text-[#0B1D3A] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2.5 px-3 rounded-lg bg-[#0B1D3A] hover:bg-[#132c54] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
               >
                 <Presentation className="w-4 h-4" />
                 Download Defense PPT
@@ -213,7 +229,7 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
             </div>
           </div>
         )}
-        {gamePoints > 0 && (
+        {!purchased && gamePoints > 0 && (
           <label className="flex items-center justify-between text-xs bg-[#FAF9F6] border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer">
             <span className="text-slate-600">
               Use {gamePoints} Game Points (-₹{Math.max(pointsDiscount, 0)})
@@ -226,14 +242,16 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
             />
           </label>
         )}
-        <button
-          onClick={handleCheckout}
+        {!purchased && (
+          <button
+            onClick={handleCheckout}
           disabled={paying}
           className="w-full py-4 px-6 rounded-xl bg-[#FF5A1F] hover:bg-[#f26b2d] disabled:opacity-60 text-white font-heading font-bold text-base shadow-lg shadow-[#FF5A1F]/25 hover:shadow-[#FF5A1F]/40 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
         >
           <Download className="w-5 h-5" />
           {paying ? "Opening Razorpay..." : "Buy Now & Download Kit"}
-        </button>
+          </button>
+        )}
 
         <button
           onClick={handleShare}
