@@ -19,6 +19,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "ProjectAdda - Marketplace to Buy & Sell Student Projects",
   description: "Verified academic and final year projects with source code, report documents, PPTs, and viva guides. Project ready. Submission easy.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
