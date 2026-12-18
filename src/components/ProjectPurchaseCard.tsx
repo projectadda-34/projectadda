@@ -27,6 +27,9 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
   const [paying, setPaying] = useState(false);
   const [purchased, setPurchased] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewText, setReviewText] = useState("");
+  const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem("projectadda_points");
@@ -225,6 +228,56 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
                     {project.report_url}
                   </div>
                 </div>
+              )}
+            </div>
+
+            {/* Leave a Review */}
+            <div className="mt-3 pt-3 border-t border-emerald-500/20">
+              {reviewSubmitted ? (
+                <p className="text-xs font-semibold text-emerald-700">
+                  Thank you for your {reviewRating}★ review!
+                </p>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!reviewText.trim()) return;
+                    setReviewSubmitted(true);
+                  }}
+                  className="space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[#0B1D3A]">Rate this project:</span>
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewRating(star)}
+                          className={`text-sm ${
+                            star <= reviewRating ? "text-[#FF5A1F]" : "text-slate-300"
+                          }`}
+                        >
+                          ★
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <textarea
+                    rows={2}
+                    required
+                    placeholder="Write your review..."
+                    value={reviewText}
+                    onChange={(e) => setReviewText(e.target.value)}
+                    className="w-full rounded-lg bg-white border border-slate-200 px-3 py-2 text-xs text-[#0B1D3A] focus:outline-none focus:border-[#FF5A1F]"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full py-2 rounded-lg bg-[#FF5A1F] hover:bg-[#e04e18] text-white text-xs font-semibold transition-colors"
+                  >
+                    Submit Review
+                  </button>
+                </form>
               )}
             </div>
           </div>
