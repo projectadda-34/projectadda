@@ -86,7 +86,7 @@ export default function InternshipsPage() {
         <div className="text-center space-y-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] uppercase tracking-wider px-3 py-1 rounded-full bg-[#FF5A1F]/10 border border-[#FF5A1F]/20">
             <Briefcase className="w-3.5 h-3.5" />
-            ProjectAdda Internships
+            Seekh Se Shuruaat Internships
           </span>
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold">
             Real-World CSE Internships
@@ -183,14 +183,22 @@ export default function InternshipsPage() {
 
           {internshipStatus === "approved" ? (
             <div className="space-y-6">
-              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex items-center gap-3">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
-                <div>
-                  <p className="font-semibold text-[#0B1D3A] text-sm">Internship Approved!</p>
-                  <p className="text-xs text-slate-600">
-                    Aapke tasks unlock ho gaye hain for <span className="text-[#0B1D3A] font-medium">{selectedRole}</span>.
-                  </p>
+              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+                  <div>
+                    <p className="font-semibold text-[#0B1D3A] text-sm">Internship Approved!</p>
+                    <p className="text-xs text-slate-600">
+                      Aapke tasks unlock ho gaye hain for <span className="text-[#0B1D3A] font-medium">{selectedRole}</span>.
+                    </p>
+                  </div>
                 </div>
+                <a
+                  href="/internships/notebook"
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#FF5A1F] hover:bg-[#e04e18] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shrink-0 transition-colors"
+                >
+                  Open Course Notebook →
+                </a>
               </div>
 
               {/* Unlocked Tasks */}
@@ -334,7 +342,7 @@ export default function InternshipsPage() {
                         key: orderData.keyId,
                         amount: orderData.amount,
                         currency: orderData.currency,
-                        name: "ProjectAdda",
+                        name: "Seekh Se Shuruaat",
                         description: `Internship Registration - ${selectedRole}`,
                         order_id: orderData.orderId,
                         prefill: {

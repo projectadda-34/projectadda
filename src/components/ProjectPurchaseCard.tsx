@@ -111,7 +111,7 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
           key: orderData.keyId,
           amount: orderData.amount,
           currency: orderData.currency,
-          name: "ProjectAdda",
+          name: "Seekh Se Shuruaat",
           description: project.title,
           order_id: orderData.orderId,
           prefill: {
@@ -242,6 +242,16 @@ export default function ProjectPurchaseCard({ project }: ProjectPurchaseCardProp
                   onSubmit={(e) => {
                     e.preventDefault();
                     if (!reviewText.trim()) return;
+                    const existing = JSON.parse(localStorage.getItem("projectadda_reviews") || "[]");
+                    const newRev = {
+                      name: user?.user_metadata?.full_name || "Verified Student",
+                      college: "Seekh Se Shuruaat Buyer",
+                      project: project.title,
+                      rating: reviewRating,
+                      text: reviewText.trim(),
+                      isReal: true,
+                    };
+                    localStorage.setItem("projectadda_reviews", JSON.stringify([newRev, ...existing]));
                     setReviewSubmitted(true);
                   }}
                   className="space-y-2"

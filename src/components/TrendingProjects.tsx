@@ -17,7 +17,7 @@ export default function TrendingProjects() {
               Published Projects
             </h2>
             <p className="text-slate-500 text-sm sm:text-base max-w-xl">
-              Verified projects added by ProjectAdda will appear here.
+              Verified projects added by Seekh Se Shuruaat will appear here.
             </p>
           </div>
 

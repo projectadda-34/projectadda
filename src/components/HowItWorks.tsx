@@ -49,7 +49,7 @@ export default function HowItWorks() {
             Simple 4-Step Process
           </span>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-            How ProjectAdda Works
+            How Seekh Se Shuruaat Works
           </h2>
           <p className="text-gray-400 text-sm sm:text-base">
             From project selection to your final viva defense, we have automated everything a student needs.

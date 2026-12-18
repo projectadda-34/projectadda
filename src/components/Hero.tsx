@@ -62,7 +62,7 @@ export default function Hero() {
 
         {/* Headline */}
         <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0B1D3A] leading-[1.1]">
-          Students ka <span className="text-[#FF5A1F]">#1</span> project adda
+          Students ka <span className="text-[#FF5A1F]">#1</span> Seekh Se Shuruaat
         </h1>
 
         <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-xl mx-auto">

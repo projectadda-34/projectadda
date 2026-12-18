@@ -24,7 +24,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-type AdminTab = "home" | "stats" | "users" | "orders" | "game" | "projects" | "custom" | "internships";
+type AdminTab = "home" | "stats" | "users" | "orders" | "game" | "projects" | "custom" | "internships" | "notebook";
 
 interface AdminOrderItem {
   id: string;
@@ -99,6 +99,128 @@ export default function AdminDashboardPage() {
   const [quizOpts, setQuizOpts] = useState("");
   const [quizAns, setQuizAns] = useState("0");
   const [quizMsg, setQuizMsg] = useState<string | null>(null);
+
+  // Notebook Module state
+  const [nbTopic, setNbTopic] = useState("Full-Stack Web Development");
+  const [nbModules, setNbModules] = useState<
+    { id: string; topic?: string; title: string; duration: string; content: string }[]
+  >([]);
+  const [editingNbId, setEditingNbId] = useState<string | null>(null);
+  const [nbTitle, setNbTitle] = useState("");
+  const [nbDuration, setNbDuration] = useState("");
+  const [nbContent, setNbContent] = useState("");
+  const [nbMsg, setNbMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const savedNb = JSON.parse(localStorage.getItem("projectadda_notebook_modules") || "[]");
+      if (Array.isArray(savedNb) && savedNb.length > 0) {
+        setNbModules(savedNb);
+      } else {
+        const defaults = [
+          {
+            id: "mod-1",
+            topic: "Full-Stack Web Development",
+            title: "Module 1: React.js & Frontend Architecture",
+            duration: "Week 1",
+            content:
+              "React.js is a component-based JavaScript library used to build fast, interactive single-page applications (SPAs).",
+          },
+          {
+            id: "mod-2",
+            topic: "Full-Stack Web Development",
+            title: "Module 2: Node.js & Express.js Backend",
+            duration: "Week 2",
+            content:
+              "Node.js is a server-side JavaScript runtime, and Express.js is the standard framework for creating RESTful APIs.",
+          },
+          {
+            id: "mod-3",
+            topic: "Full-Stack Web Development",
+            title: "Module 3: Databases (MongoDB & PostgreSQL)",
+            duration: "Week 3",
+            content:
+              "Databases provide persistent storage using SQL (PostgreSQL) and NoSQL (MongoDB) with CRUD and Row Level Security.",
+          },
+          {
+            id: "mod-4",
+            topic: "Full-Stack Web Development",
+            title: "Module 4: Full-Stack Integration, Auth & Deployment",
+            duration: "Week 4",
+            content:
+              "Connect frontend, backend, and database securely with OAuth/JWT, environment variables, and production deployment.",
+          },
+          {
+            id: "ai-1",
+            topic: "AI / Machine Learning",
+            title: "Module 1: Python, NumPy & Pandas",
+            duration: "Week 1",
+            content:
+              "Master Python data structures, vectorized operations with NumPy, and data cleaning, filtering, and aggregation using Pandas DataFrames.",
+          },
+          {
+            id: "ai-2",
+            topic: "AI / Machine Learning",
+            title: "Module 2: Supervised & Unsupervised Learning",
+            duration: "Week 2",
+            content:
+              "Understand Linear & Logistic Regression, Decision Trees, Random Forests, K-Means Clustering, and model evaluation metrics (Accuracy, Precision, Recall, F1).",
+          },
+          {
+            id: "ai-3",
+            topic: "AI / Machine Learning",
+            title: "Module 3: Deep Learning & Neural Networks",
+            duration: "Week 3",
+            content:
+              "Learn Perceptrons, Backpropagation, CNNs for image classification, and Transformers/LLMs for NLP tasks using TensorFlow or PyTorch.",
+          },
+          {
+            id: "ai-4",
+            topic: "AI / Machine Learning",
+            title: "Module 4: Model Deployment & FastAPI",
+            duration: "Week 4",
+            content:
+              "Export trained models, build inference REST APIs with FastAPI, and integrate AI predictions into a live web frontend.",
+          },
+          {
+            id: "and-1",
+            topic: "Android App Development",
+            title: "Module 1: Kotlin & Android Studio",
+            duration: "Week 1",
+            content:
+              "Learn Kotlin fundamentals (null safety, data classes, coroutines), Android project structure, Gradle, and Activity/Fragment lifecycles.",
+          },
+          {
+            id: "and-2",
+            topic: "Android App Development",
+            title: "Module 2: Jetpack Compose & Material UI",
+            duration: "Week 2",
+            content:
+              "Build modern declarative UIs with Jetpack Compose, state hoisting, Navigation Compose, and responsive Material 3 layouts.",
+          },
+          {
+            id: "and-3",
+            topic: "Android App Development",
+            title: "Module 3: REST APIs, Room DB & Firebase",
+            duration: "Week 3",
+            content:
+              "Fetch remote data with Retrofit, cache offline data with Room Database, and add Google Auth + Firestore with Firebase.",
+          },
+          {
+            id: "and-4",
+            topic: "Android App Development",
+            title: "Module 4: Testing & Play Store Release",
+            duration: "Week 4",
+            content:
+              "Debug performance with Android Profiler, generate signed APK/AAB bundles, and prepare Play Store listing assets.",
+          },
+        ];
+        setNbModules(defaults);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -248,7 +370,7 @@ export default function AdminDashboardPage() {
           </div>
           <h1 className="font-heading text-2xl font-bold text-white">Admin Panel Login</h1>
           <p className="text-sm text-gray-400">
-            Sign in with your ProjectAdda Admin Gmail to access the control center.
+            Sign in with your Seekh Se Shuruaat Admin Gmail to access the control center.
           </p>
           <button
             onClick={openLoginModal}
@@ -288,7 +410,7 @@ export default function AdminDashboardPage() {
     { id: "orders", label: "Project Orders", icon: CheckCircle2 },
     { id: "custom", label: "Custom Requests", icon: Sparkles },
     { id: "internships", label: "Internships", icon: CheckCircle2 },
-    { id: "game", label: "Daily Game", icon: Gamepad2 },
+    { id: "notebook", label: "Notebook", icon: FolderKanban },
     { id: "projects", label: "Projects", icon: FolderKanban },
   ];
 
@@ -302,7 +424,7 @@ export default function AdminDashboardPage() {
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="font-heading font-bold text-white leading-tight">ProjectAdda</div>
+              <div className="font-heading font-bold text-white leading-tight">Seekh Se Shuruaat</div>
               <div className="text-[10px] uppercase tracking-wider text-[#FF7A3D] font-semibold">
                 Admin Panel
               </div>
@@ -358,7 +480,7 @@ export default function AdminDashboardPage() {
                 {activeTab === "home" ? "Admin Home" : "Website Statistics"}
               </h1>
               <p className="text-sm text-gray-400 mt-1">
-                Complete overview of ProjectAdda projects, downloads, revenue, and daily games.
+                Complete overview of Seekh Se Shuruaat projects, downloads, revenue, and daily games.
               </p>
             </div>
 
@@ -567,8 +689,325 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
+        {activeTab === "notebook" && (
+          <div className="bg-[#171B24] border border-[#2A3141] rounded-2xl p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 className="font-heading text-xl font-bold text-white">
+                  Notebook Pages Manager
+                </h2>
+                <p className="text-xs text-gray-400 mt-0.5">
+                  Select a topic to view, edit, delete, or add new notebook pages.
+                </p>
+              </div>
+              <select
+                value={nbTopic}
+                onChange={(e) => setNbTopic(e.target.value)}
+                className="bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              >
+                <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+                <option value="AI / Machine Learning">AI / Machine Learning</option>
+                <option value="Android App Development">Android App Development</option>
+              </select>
+            </div>
+
+            {nbMsg && (
+              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-xs text-emerald-300">
+                {nbMsg}
+              </div>
+            )}
+
+            {/* Pages for selected topic */}
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                Pages for {nbTopic} ({nbModules.filter((m) => (m.topic || "Full-Stack Web Development") === nbTopic).length})
+              </h3>
+              {nbModules.filter((m) => (m.topic || "Full-Stack Web Development") === nbTopic).length === 0 ? (
+                <p className="text-xs text-gray-500">
+                  No custom pages for this topic yet. Add a new page below.
+                </p>
+              ) : (
+                nbModules
+                  .filter((m) => (m.topic || "Full-Stack Web Development") === nbTopic)
+                  .map((mod) => (
+                    <div
+                      key={mod.id}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#0E1117] border border-[#2A3141]"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[11px] text-[#FF7A3D] font-semibold">{mod.duration}</div>
+                        <div className="text-sm font-semibold text-white truncate">{mod.title}</div>
+                        <div className="text-xs text-gray-400 line-clamp-1">{mod.content}</div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingNbId(mod.id);
+                            setNbTitle(mod.title);
+                            setNbDuration(mod.duration);
+                            setNbContent(mod.content);
+                          }}
+                          className="text-xs px-3 py-1.5 rounded-lg bg-[#202532] hover:bg-[#2A3141] text-gray-200 border border-[#2A3141]"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = nbModules.filter((m) => m.id !== mod.id);
+                            localStorage.setItem("projectadda_notebook_modules", JSON.stringify(next));
+                            setNbModules(next);
+                          }}
+                          className="text-xs px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))
+              )}
+            </div>
+
+            {/* Add / Edit Page Form */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!nbTitle.trim() || !nbContent.trim()) return;
+                let next;
+                if (editingNbId) {
+                  next = nbModules.map((m) =>
+                    m.id === editingNbId
+                      ? {
+                          ...m,
+                          topic: nbTopic,
+                          title: nbTitle.trim(),
+                          duration: nbDuration.trim() || "Extra Notes",
+                          content: nbContent.trim(),
+                        }
+                      : m
+                  );
+                  setNbMsg("Page updated!");
+                  setEditingNbId(null);
+                } else {
+                  next = [
+                    ...nbModules,
+                    {
+                      id: `mod-${Date.now()}`,
+                      topic: nbTopic,
+                      title: nbTitle.trim(),
+                      duration: nbDuration.trim() || "Extra Notes",
+                      content: nbContent.trim(),
+                    },
+                  ];
+                  setNbMsg(`New page added to ${nbTopic}!`);
+                }
+                localStorage.setItem("projectadda_notebook_modules", JSON.stringify(next));
+                setNbModules(next);
+                setNbTitle("");
+                setNbDuration("");
+                setNbContent("");
+              }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#2A3141]"
+            >
+              <input
+                type="text"
+                required
+                placeholder="Page Title (e.g. Module 5: System Design)"
+                value={nbTitle}
+                onChange={(e) => setNbTitle(e.target.value)}
+                className="bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              />
+              <input
+                type="text"
+                placeholder="Duration / Label (e.g. Week 5)"
+                value={nbDuration}
+                onChange={(e) => setNbDuration(e.target.value)}
+                className="bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              />
+              <textarea
+                rows={4}
+                required
+                placeholder="Write detailed theory notes..."
+                value={nbContent}
+                onChange={(e) => setNbContent(e.target.value)}
+                className="md:col-span-2 bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              />
+              <div className="md:col-span-2 flex items-center gap-3">
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 bg-[#FF7A3D] hover:bg-[#f26b2d] text-white text-sm font-semibold px-6 py-2.5 rounded-xl"
+                >
+                  <Plus className="w-4 h-4" />
+                  {editingNbId ? "Update Page" : "Add New Page"}
+                </button>
+                {editingNbId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingNbId(null);
+                      setNbTitle("");
+                      setNbDuration("");
+                      setNbContent("");
+                    }}
+                    className="text-xs text-gray-400 hover:text-white"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+            </form>
+          </div>
+        )}
+
         {activeTab === "internships" && (
           <>
+          <div className="bg-[#171B24] border border-[#2A3141] rounded-2xl p-6 space-y-4 mb-6">
+            <h2 className="font-heading text-xl font-bold text-white flex items-center gap-2">
+              <Plus className="w-5 h-5 text-[#FF7A3D]" />
+              Add Internship Notebook Notes
+            </h2>
+            {nbMsg && (
+              <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-xs text-emerald-300">
+                {nbMsg}
+              </div>
+            )}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!nbTitle.trim() || !nbContent.trim()) return;
+                let next;
+                if (editingNbId) {
+                  next = nbModules.map((m) =>
+                    m.id === editingNbId
+                      ? {
+                          ...m,
+                          title: nbTitle.trim(),
+                          duration: nbDuration.trim() || "Extra Notes",
+                          content: nbContent.trim(),
+                        }
+                      : m
+                  );
+                  setNbMsg("Notebook module updated!");
+                  setEditingNbId(null);
+                } else {
+                  next = [
+                    ...nbModules,
+                    {
+                      id: `mod-${Date.now()}`,
+                      title: nbTitle.trim(),
+                      duration: nbDuration.trim() || "Extra Notes",
+                      content: nbContent.trim(),
+                    },
+                  ];
+                  setNbMsg(`Module added! Total custom modules: ${next.length}`);
+                }
+                localStorage.setItem("projectadda_notebook_modules", JSON.stringify(next));
+                setNbModules(next);
+                setNbTitle("");
+                setNbDuration("");
+                setNbContent("");
+              }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              <input
+                type="text"
+                required
+                placeholder="Module Title (e.g. Module 5: System Design)"
+                value={nbTitle}
+                onChange={(e) => setNbTitle(e.target.value)}
+                className="bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              />
+              <input
+                type="text"
+                placeholder="Duration / Label (e.g. Week 5)"
+                value={nbDuration}
+                onChange={(e) => setNbDuration(e.target.value)}
+                className="bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              />
+              <textarea
+                rows={3}
+                required
+                placeholder="Write detailed theory notes..."
+                value={nbContent}
+                onChange={(e) => setNbContent(e.target.value)}
+                className="md:col-span-2 bg-[#0E1117] border border-[#2A3141] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#FF7A3D]"
+              />
+              <div className="md:col-span-2 flex items-center gap-3">
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 bg-[#FF7A3D] hover:bg-[#f26b2d] text-white text-sm font-semibold px-6 py-2.5 rounded-xl"
+                >
+                  <Plus className="w-4 h-4" />
+                  {editingNbId ? "Update Module" : "Add Notes to Notebook"}
+                </button>
+                {editingNbId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingNbId(null);
+                      setNbTitle("");
+                      setNbDuration("");
+                      setNbContent("");
+                    }}
+                    className="text-xs text-gray-400 hover:text-white"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+            </form>
+
+            <div className="pt-4 border-t border-[#2A3141] space-y-2.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                Custom Notebook Modules ({nbModules.length})
+              </h3>
+              {nbModules.length === 0 ? (
+                <p className="text-xs text-gray-500">
+                  No custom modules added yet. Use the form above to add notes.
+                </p>
+              ) : (
+                nbModules.map((mod) => (
+                  <div
+                    key={mod.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#0E1117] border border-[#2A3141]"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[11px] text-[#FF7A3D] font-semibold">{mod.duration}</div>
+                      <div className="text-sm font-semibold text-white truncate">{mod.title}</div>
+                      <div className="text-xs text-gray-400 line-clamp-1">{mod.content}</div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingNbId(mod.id);
+                          setNbTitle(mod.title);
+                          setNbDuration(mod.duration);
+                          setNbContent(mod.content);
+                        }}
+                        className="text-xs px-3 py-1.5 rounded-lg bg-[#202532] hover:bg-[#2A3141] text-gray-200 border border-[#2A3141]"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = nbModules.filter((m) => m.id !== mod.id);
+                          localStorage.setItem("projectadda_notebook_modules", JSON.stringify(next));
+                          setNbModules(next);
+                        }}
+                        className="text-xs px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
           <div className="bg-[#171B24] border border-[#2A3141] rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-heading text-xl font-bold text-white">

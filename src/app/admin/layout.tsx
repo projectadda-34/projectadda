@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ProjectAdda Admin Panel",
-  description: "Admin Control Center for ProjectAdda",
+  title: "Seekh Se Shuruaat Admin Panel",
+  description: "Admin Control Center for Seekh Se Shuruaat",
 };
 
 export default function AdminLayout({

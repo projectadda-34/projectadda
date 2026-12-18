@@ -40,14 +40,14 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | ProjectAdda",
+      title: "Project Not Found | Seekh Se Shuruaat",
     };
   }
 
   const cleanDescription = project.description.slice(0, 160);
 
   return {
-    title: `${project.title} - Source Code & Report | ProjectAdda`,
+    title: `${project.title} - Source Code & Report | Seekh Se Shuruaat`,
     description: `${cleanDescription}... Buy complete final year submission kit with documentation, PPT, and viva questions.`,
     keywords: [
       project.title,
@@ -59,7 +59,7 @@ export async function generateMetadata({
       "project report download",
     ],
     openGraph: {
-      title: `${project.title} | ProjectAdda`,
+      title: `${project.title} | Seekh Se Shuruaat`,
       description: cleanDescription,
       images: project.screenshots?.[0] ? [project.screenshots[0]] : [],
       type: "article",

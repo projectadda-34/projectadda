@@ -42,7 +42,7 @@ export default function LoginModal() {
             Login to Continue
           </h2>
           <p className="mt-2 text-sm text-gray-400">
-            Sign in with your Google account to access, open, or purchase projects on ProjectAdda.
+            Sign in with your Google account to access, open, or purchase projects on Seekh Se Shuruaat.
           </p>
 
           {authError && (

@@ -73,13 +73,13 @@ alter table public.orders enable row level security;
 
 create policy "Public read projects" on public.projects for select using (true);
 create policy "Admin write projects" on public.projects
-  for all using ((auth.jwt() ->> 'email') = 'projectadda34@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'projectadda34@gmail.com');
+  for all using ((auth.jwt() ->> 'email') = 'seekhseshuruaat@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'seekhseshuruaat@gmail.com');
 
 create policy "Public read daily_questions" on public.daily_questions for select using (true);
 create policy "Admin write daily_questions" on public.daily_questions
-  for all using ((auth.jwt() ->> 'email') = 'projectadda34@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'projectadda34@gmail.com');
+  for all using ((auth.jwt() ->> 'email') = 'seekhseshuruaat@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'seekhseshuruaat@gmail.com');
 
 create policy "Users manage own stats" on public.user_stats
   for all using ((auth.jwt() ->> 'email') = email)
@@ -88,9 +88,9 @@ create policy "Users manage own stats" on public.user_stats
 create policy "Users submit own internships" on public.internship_applications
   for insert with check ((auth.jwt() ->> 'email') = email);
 create policy "Admin read internships" on public.internship_applications
-  for select using ((auth.jwt() ->> 'email') = 'projectadda34@gmail.com');
+  for select using ((auth.jwt() ->> 'email') = 'seekhseshuruaat@gmail.com');
 
 create policy "Users read own orders" on public.orders
-  for select using ((auth.jwt() ->> 'email') = email or (auth.jwt() ->> 'email') = 'projectadda34@gmail.com');
+  for select using ((auth.jwt() ->> 'email') = email or (auth.jwt() ->> 'email') = 'seekhseshuruaat@gmail.com');
 create policy "Users create own orders" on public.orders
   for insert with check ((auth.jwt() ->> 'email') = email);

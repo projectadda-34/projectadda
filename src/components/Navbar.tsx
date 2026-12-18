@@ -18,12 +18,12 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-3 group">
             <img
               src="/images/logo.png"
-              alt="ProjectAdda"
+              alt="Seekh Se Shuruaat"
               className="w-10 h-10 rounded-xl object-cover shadow-sm group-hover:scale-105 transition-transform"
             />
             <div className="flex flex-col">
               <span className="font-heading font-bold text-2xl tracking-tight text-[#0B1D3A] flex items-center">
-                Project<span className="text-[#FF5A1F]">Adda</span>
+                Seekh <span className="text-[#FF5A1F]">Se Shuruaat</span>
               </span>
               <span className="text-[10px] text-slate-500 font-medium tracking-wider uppercase -mt-1">
                 Student Project Marketplace
@@ -154,7 +154,7 @@ export default function Navbar() {
                   Home
                 </Link>
                 <Link
-                  href="/#projects"
+                  href="/projects"
                   onClick={() => setMobileMenuOpen(false)}
                   className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0B1D3A] hover:bg-slate-100/90 hover:text-[#FF5A1F] transition-colors"
                 >
@@ -170,7 +170,7 @@ export default function Navbar() {
                 <Link
                   href="/#custom-project"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#FF5A1F] hover:bg-[#FF5A1F]/10 transition-colors"
+                  className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0B1D3A] hover:text-[#FF5A1F] hover:bg-slate-100 transition-colors"
                 >
                   Custom Project
                 </Link>

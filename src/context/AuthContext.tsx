@@ -95,8 +95,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const adminEmail = (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "projectadda@gmail.com").toLowerCase();
-  const isAdmin = Boolean(user?.email && user.email.toLowerCase() === adminEmail);
+  const adminEmails = (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "seekhseshuruaat@gmail.com,projectadda34@gmail.com")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  const isAdmin = Boolean(user?.email && adminEmails.includes(user.email.toLowerCase()));
 
   return (
     <AuthContext.Provider

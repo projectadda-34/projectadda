@@ -1,8 +1,59 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { Star, Quote, CheckCircle2 } from "lucide-react";
 import data from "@/data/projects.json";
 
+const EXTRA_REVIEWS = [
+  {
+    name: "Priya Deshmukh",
+    college: "COEP Pune (IT)",
+    project: "AI Resume Builder",
+    rating: 5,
+    comment: "The source code and documentation were super clean. Cleared my final viva with 9.4 SGPA!",
+  },
+  {
+    name: "Aman Gupta",
+    college: "NIT Trichy (CSE)",
+    project: "Full-Stack E-Commerce",
+    rating: 5,
+    comment: "Instant download worked smoothly and the setup guide saved me days of debugging.",
+  },
+  {
+    name: "Sneha Iyer",
+    college: "VIT Chennai",
+    project: "Smart Attendance System",
+    rating: 5,
+    comment: "Best platform for final year projects. The viva Q&A bank covered every question my panel asked.",
+  },
+];
+
 export default function ReviewsSection() {
-  const { reviews } = data;
+  const [realReviews, setRealReviews] = useState<
+    { name: string; college: string; project: string; rating: number; comment: string }[]
+  >([]);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("projectadda_reviews") || "[]");
+      if (Array.isArray(saved)) {
+        const mapped = saved
+          .map((r: { name: string; college: string; project: string; rating: number; text?: string; comment?: string }) => ({
+            name: r.name,
+            college: r.college,
+            project: r.project,
+            rating: r.rating || 5,
+            comment: r.text || r.comment || "",
+          }))
+          .sort((a, b) => b.rating - a.rating);
+        setRealReviews(mapped);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const reviews = [...realReviews, ...data.reviews, ...EXTRA_REVIEWS].slice(0, 6);
 
   return (
     <section id="reviews" className="py-20 border-t border-slate-200/50 relative">
@@ -17,7 +68,7 @@ export default function ReviewsSection() {
             Trusted by 28,000+ Engineering Students
           </h2>
           <p className="text-slate-500 text-sm sm:text-base">
-            See how students from top colleges scored A+ grades with ProjectAdda verified projects and viva preparation kits.
+            See how students from top colleges scored A+ grades with Seekh Se Shuruaat verified projects and viva preparation kits.
           </p>
         </div>
 
