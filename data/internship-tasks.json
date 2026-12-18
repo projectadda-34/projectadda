@@ -1,8 +1,8 @@
 {
   "Full-Stack Web Development Intern": [
-    "Week 1: Project Setup, Next.js / React UI Wireframe & Routing",
-    "Week 2: REST API, Authentication & Supabase Database Integration",
-    "Week 3: Testing, Deployment on Vercel & Documentation"
+    "Week 1: Make a Webpage of atm machine",
+    "Week 2: build a webpage of hospital managment system",
+    "Week 3: build student job preparation ai tool"
   ],
   "AI / ML & Data Science Intern": [
     "Week 1: Dataset Collection, Cleaning & Exploratory Data Analysis",
